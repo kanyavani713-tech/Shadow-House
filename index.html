@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0229: Shadow House</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar" aria-label="Game Status">
+      <div class="hud-brand">
+        <span class="brand-code">G0229</span>
+        <span class="brand-title">Shadow House</span>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill" id="hud-level" title="Current Room">
+          <span class="stat-label">Room</span>
+          <span class="stat-value" id="val-level">1 / 6</span>
+        </div>
+
+        <div class="stat-pill stat-lights" id="hud-lights" title="Active House Lights">
+          <span class="stat-label">Lights</span>
+          <span class="stat-value" id="val-lights">3 / 3</span>
+          <div class="meter-track" aria-hidden="true">
+            <div class="meter-fill" id="bar-lights"></div>
+          </div>
+        </div>
+
+        <div class="stat-pill" id="hud-clues" title="Clues Found">
+          <span class="stat-label">Clues</span>
+          <span class="stat-value" id="val-clues">0 / 2</span>
+        </div>
+
+        <div class="stat-pill" id="hud-hearts" title="Hearts Left">
+          <span class="stat-label">Hearts</span>
+          <span class="stat-value" id="val-hearts">3</span>
+        </div>
+
+        <div class="stat-pill" id="hud-timer" title="Time Left">
+          <span class="stat-label">Time</span>
+          <span class="stat-value" id="val-timer">90s</span>
+        </div>
+
+        <div class="stat-pill" id="hud-score" title="Total Score">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="val-score">0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" class="btn btn-secondary" id="btn-pulse" title="Flash Pulse (Space or E)">Pulse</button>
+        <button type="button" class="btn btn-secondary" id="btn-levels">Rooms</button>
+        <button type="button" class="btn btn-secondary" id="btn-mute">Sound: On</button>
+        <button type="button" class="btn btn-primary" id="btn-restart">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game-canvas" width="900" height="540" aria-label="Shadow House Game Canvas"></canvas>
+
+      <div class="overlay" id="overlay-screen" role="dialog" aria-modal="true">
+        <div class="overlay-card" id="overlay-card">
+          <p class="overlay-tag" id="overlay-tag">G0229 &bull; HORROR &bull; EASY</p>
+          <h1 class="overlay-title" id="overlay-title">Shadow House</h1>
+          <p class="overlay-desc" id="overlay-desc">
+            Keep the house lights on while you explore each haunted room.
+            Find all the clues and reach the exit door before darkness wins!
+          </p>
+          <ul class="overlay-tips" id="overlay-tips">
+            <li><strong>Move:</strong> Arrow keys, WASD, or click/tap the floor</li>
+            <li><strong>Lights:</strong> Walk over dim lamps to turn them back on</li>
+            <li><strong>Flash Pulse:</strong> Press Space or E to push ghosts back</li>
+          </ul>
+          <div class="level-grid hidden" id="level-select-grid"></div>
+          <div class="overlay-buttons" id="overlay-buttons">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-overlay-primary">Start Game</button>
+            <button type="button" class="btn btn-secondary btn-lg hidden" id="btn-overlay-secondary">Choose Room</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="controls-bar">
+      <span id="hint-banner">Tip: Walk to dim lamps to relight them. Find all clues, then go to the green exit door!</span>
+      <span class="key-guide">Move: WASD / Arrows &bull; Pulse: Space / E &bull; Restart: R</span>
+    </footer>
+  </div>
+
+  <script src="src/constants.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/collision.js"></script>
+  <script src="src/levels.js"></script>
+  <script src="src/entities.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/hud.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
